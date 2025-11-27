@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Bakery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+         body {
+  margin: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  background: #fff;
+  color: #222;
+}
+
+.top-bar {
+  background: #fcf6f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  border: 2px solid #222;
+  border-bottom: none;
+  font-size: 1.3rem;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+.top-bar .offer {
+  font-weight: 600;
+  color: #48413c;
+}
+.top-bar .call {
+  color: #17d817;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.nav-bar {
+  display: flex;
+  align-items:center;
+  justify-content: space-between;
+  padding: 22px 40px;
+  border-bottom: 2px solid #222;
+  background: #fff;
+  font-family: 'Poppins', Arial, sans-serif;
+  position: relative;
+}
+
+.logo {
+  width: 120px;
+  margin-top: 12px;
+}
+.logo-circle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #222;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+.logo-text {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.2rem;
+  color: #ff4033;
+animation: blink-bakery 1s infinite alternate;
+}
+
+@keyframes blink-bakery {
+  from {
+    color: #ff4033; /* original red */
+  }
+  to {
+    color: #FFE066; /* light yellow */
+    opacity: 0.6;
+  }
+}
+
+
+.nav-center-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.search-container {
+  display: flex;
+  flex:1;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 3px;
+}
+.search-container input {
+  padding: 10px 18px;
+  font-size: 1.2rem;
+  border: 3px solid #daccad;
+  border-radius: 27px 27px 27px 27px;
+  outline: none;
+  width: 305px;
+  margin-right: -44px;
+  background: #fff;
+}
+.search-container button {
+  background: none;
+  border: 3px solid #daccad;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+  color: #1c1817;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  left: -2px;
+}
+
+.main-menu {
+  display: flex;
+  gap: 35px;
+  font-size: 1.5rem;
+  width: 100%;
+  justify-content: center;
+}
+.main-menu a {
+  text-decoration: none;
+  color: #222;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.main-menu a.active {
+  color: #daccad;
+}
+
+.icon-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 12px;
+}
+.icon-bar .avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #222;
+}
+.icon-bar i {
+  font-size: 2.0rem;
+  color: #421212;
+  cursor: pointer;
+}
+.image-card {
+  width: 100%;
+  max-width: 1600px;
+  
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(95, 44, 29, 0.08);
+  background: #faf8f7;
+}
+
+.image-card img {
+  display: block;
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  background: #eee;
+}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #fff;
+}
+.gallery-section {
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 30px 0;
+  text-align: center;
+}
+.gallery-title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  letter-spacing: .6px;
+}
+.gallery-subtitle {
+  font-size: 2rem;
+  margin-bottom: 13px;
+  font-weight: 600;
+}
+.gallery-desc {
+  font-size: 2em;
+  margin-bottom: 34px;
+  line-height: 1.2;
+  font-weight: 400;
+  color: #222;
+}
+.gallery-row {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  margin-bottom: 18px;
+}
+.gallery-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(95, 44, 29, 0.08);
+  overflow: hidden;
+  width: 340px;
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gallery-caption-row {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  margin: 0 0 38px 0;
+}
+.gallery-caption {
+  text-align: left;
+  width: 340px;
+  margin: 0;
+  padding: 0;
+}
+.item-title {
+  display: block;
+  font-size: 1.6em;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #222;
+}
+.item-desc {
+  display: block;
+  font-size: 1em;
+  color: #3a3737;
+}
+@media (max-width: 1450px) {
+  .gallery-row, .gallery-caption-row {
+    gap: 18px;
+  }
+  .gallery-card, .gallery-caption {
+    width: 260px;
+    height: 260px;
+  }
+}
+@media (max-width: 900px) {
+  .gallery-row, .gallery-caption-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .gallery-card, .gallery-caption {
+    width: 95vw;
+    height: 35vw;
+    max-width: 350px;
+    max-height: 350px;
+  }
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.fixed-slider-container {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  gap: 24px;
+  overflow: hidden;
+  padding: 32px 0 0 0;
+  box-sizing: border-box;
+}
+.fixed-image {
+  flex: 0 0 430px;
+  width: 430px;
+  height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+}
+.fixed-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+  box-shadow: 0 8px 24px rgba(95,44,29,0.08);
+}
+.slider-images {
+  flex: 1;
+  position:relative;
+  height: 480px;
+  display: flex;
+  align-items: center;
+  animation: slide 8s linear infinite;
+  
+}
+@keyframes slide {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+.slider-track {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 480px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 0 44px;
+}
+.slider-track img {
+  width: 430px;
+  height: 480px;
+  object-fit: cover;
+  border-radius: 7px;
+  box-shadow: 0 8px 24px rgba(95,44,29,0.09);
+  display: inline-block;
+}
+.slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  background: rgba(255,255,255,0.8);
+  border: none;
+  font-size: 2.3rem;
+  cursor: pointer;
+  width: 38px;
+  height: 58px;
+  border-radius: 30px;
+  color: #8c7c60;
+  box-shadow: 0 2px 13px rgba(0,0,0,0.08);
+  transition: background .17s, color .17s;
+}
+.slide-btn.left {
+  left: 0;
+}
+.slide-btn.right {
+  right: 0;
+}
+.slide-btn:hover {
+  color: #c68e39;
+  background: #faf4e7;
+}
+/* Hide the default scrollbar */
+.slider-track::-webkit-scrollbar {
+  display: none;
+}
+.slider-track {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+@media (max-width: 1000px) {
+  .fixed-image, .slider-track img {
+    width: 230px;
+    height: 220px;
+  }
+  .slider-images, .slider-track {
+    height: 220px;
+  }
+}
+@media (max-width: 600px) {
+  .fixed-slider-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .fixed-image, .slider-track img {
+    width: 98vw;
+    height: 170px;
+  }
+  .slider-images, .slider-track {
+    height: 170px;
+  }
+  .slide-btn {
+    font-size: 1.4rem;
+    width: 24px;
+    height: 38px;
+  }
+}
+/* Footer Main */
+.footer-main {
+  background: #fcf6f0;
+  padding: 55px 0 8px 0;
+  border-top: 2px solid #222;
+}
+.footer-content {
+  display: flex;
+  gap: 20px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  max-width: 1630px;
+  margin: 0 auto;
+  padding-left: 40px;
+}
+
+.footer-logo {
+  margin-right: 40px;
+}
+.logo-circle-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #222;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: #fff;
+}
+.footer-logo-text {
+  font-family: 'Pacifico', cursive;
+  font-size: 3.2rem;
+  color: #daccad;
+  animation: blink-bakery 1s infinite alternate;
+}
+
+@keyframes blink-bakery {
+  from {
+    color: #ff4033; /* original red */
+  }
+  to {
+    color: #FFE066; /* light yellow */
+    opacity: 0.6;
+  }
+}
+
+.footer-links {
+  display: flex;
+  gap: 82px;
+}
+.footer-links > div {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  font-size: 1.25rem;
+  color: #222;
+}
+
+.footer-contact {
+  gap: 13px;
+  font-size: 1.22rem;
+  color: #222;
+}
+.footer-contact .footer-social {
+  margin-top: 20px;
+  gap: 16px;
+  font-size: 2rem;
+}
+.footer-contact .footer-social a{
+  color: #222;
+  margin-right: 16px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-contact .footer-social a:hover{
+  color: #ff4033;
+}
+
+
+.footer-copy {
+  text-align: center;
+  color: #222;
+  font-size: 1.1rem;
+  padding: 14px 0 6px 0;
+}
+
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+  <div class="top-bar">
+    <span>Free Deliver Above 999</span>
+    <span class="offer">Get 25%Off for first order</span>
+    <span class="call">Call-123-456-789</span>
+  </div>
+
+  <!-- Navigation Bar -->
+ 
+  <div class="nav-bar">
+  <div class="logo">
+    <span class="logo-circle">
+      <span class="logo-text">Bakery</span>
+    </span>
+  </div>
+
+  <div class="nav-center-container">
+    <div class="search-container">
+      <input type="text" placeholder="Search product">
+      <button><i class="fa fa-search"></i></button>
+    </div>
+    <nav class="main-menu">
+      <a href="index.html"  >Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="categories.html">Categories</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact us</a>
+    </nav>
+  </div>
+
+  <div class="icon-bar">
+    <img class="avatar" src="pexels-cristian-rojas-8446838.png" alt="Profile">
+    <i class="fa fa-heart"></i>
+    <i class="fa fa-shopping-cart"></i>
+    <i class="fa fa-bell"></i>
+  </div>
+</div>
+ <section class="gallery-section">
+        <h1 class="gallery-title">Gallery</h1>
+        <h2 class="gallery-subtitle">Our delicious creation</h2>
+        <p class="gallery-desc">
+            From artisan breads to decadent pastries, each item<br>
+            is crafted with love and the finest ingredients
+        </p>
+        <div class="gallery-row">
+            <div class="gallery-card">
+                <img src="A well-known protein called gluten, which is part… 3.png" alt="Artisan Bagels">
+            </div>
+            <div class="gallery-card">
+                <img src="Delicious buttery croissant pastry baked breakfast… 4.png" alt="Buttery Croissants">
+            </div>
+            <div class="gallery-card">
+                <img src="b49cf448-4950-4826-b46a-a27691d927c8 1.png" alt="Decadent Chocolate Cake">
+            </div>
+            <div class="gallery-card">
+                <img src="Spandauer is the most classic of all Danish… 1.png" alt="Artisan Bagels">
+            </div>
+        </div>
+        
+    </section>
+      <div class="fixed-slider-container">
+        <div class="fixed-image">
+            <img src="2c689872-47fd-437c-8b5c-de6d669d40ae 1.png" alt="Cake Celebration">
+        </div>
+        <div class="slider-images">
+            <button class="slide-btn left">&#8249;</button>
+            <div class="slider-track">
+                <img src="bdf507ec-3b3e-401b-809f-f6208aca79c8 2.png" alt="Celebration Cake">
+                <img src="4f9a22fc-4880-4f7e-a176-69d3a666dfbb 1.png" alt="Birthday Cake With Roses">
+                <img src="fdd12c3c-6e35-447f-af5c-646d94dec5e4 1.png" alt="Another Cake"> 
+                <img src="2c689872-47fd-437c-8b5c-de6d669d40ae 1.png" alt="Another Cake">
+
+                <!-- Add more images if needed -->
+            </div>
+            <button class="slide-btn right">&#8250;</button>
+        </div>
+    </div>
+<script>
+const track = document.querySelector('.slider-track');
+const leftBtn = document.querySelector('.slide-btn.left');
+const rightBtn = document.querySelector('.slide-btn.right');
+
+leftBtn.addEventListener('click', () => {
+  track.scrollBy({ left: -450, behavior: 'smooth' });
+});
+
+rightBtn.addEventListener('click', () => {
+  track.scrollBy({ left: 450, behavior: 'smooth' });
+});
+</script>
+    <section class="gallery-section">
+
+     <div class="gallery-row">
+            <div class="gallery-card">
+                <img src="A well-known protein called gluten, which is part… 3.png" alt="Artisan Bagels">
+            </div>
+            <div class="gallery-card">
+                <img src="Delicious buttery croissant pastry baked breakfast… 4.png" alt="Buttery Croissants">
+            </div>
+            <div class="gallery-card">
+                <img src="b49cf448-4950-4826-b46a-a27691d927c8 1.png" alt="Decadent Chocolate Cake">
+            </div>
+            <div class="gallery-card">
+                <img src="Spandauer is the most classic of all Danish… 1.png" alt="Artisan Bagels">
+            </div>
+        </div>
+        <div class="gallery-caption-row">
+            <div class="gallery-caption">
+                <span class="item-title">Decadent Chocolate Cake</span>
+                <span class="item-desc">Rich chocolate layers with smooth ganache frosting</span>
+            </div>
+            <div class="gallery-caption">
+                <span class="item-title">Buttery Croissants</span>
+                <span class="item-desc">Flaky, buttery pastries baked fresh every morning</span>
+            </div>
+            <div class="gallery-caption">
+                <span class="item-title">Artisan Sourdough</span>
+                <span class="item-desc">Traditional sourdough with a perfect crust and tangy flavo</span>
+            </div>
+            <div class="gallery-caption">
+                <span class="item-title">Artisan Bagels</span>
+                <span class="item-desc">Hand-rolled bagels with various toppings and flavors</span>
+            </div>
+        </div>
+        </section>
+         <!-- Footer Main -->
+<footer class="footer-main">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <div class="logo-circle-footer">
+        <span class="footer-logo-text">Bakery</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div>
+        <div>Customer service</div>
+        <div>My Account</div>
+        <div>Checkup</div>
+        <div>FAQ</div>
+        <div>Return</div>
+      </div>
+      <div>
+        <div>Company</div>
+        <div>About us</div>
+        <div>Blogs</div>
+        <div>Contact us</div>
+        <div>Career</div>
+      </div>
+      <div>
+        <div>Our information</div>
+        <div>Privacy</div>
+        <div>Terms & Condition</div>
+        <div>Customer Feed back</div>
+      </div>
+      <div class="footer-contact">
+        <div>Mobile: 123-456-789</div>
+        <div>Email_Bakery@gmail.com</div>
+        <div>Address : 12,,north city-001</div>
+        <div class="footer-social">
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copy">
+    &copy; 2025 Bakery. co. All rights reserved.
+    <br>Terms & Conditions | Privacy Policy
+  </div>
+</footer>
+    
+    
+</body>
+</html>

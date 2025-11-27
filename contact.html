@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Our Bakery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,600&display=swap" rel="stylesheet">
+    <style>
+         body {
+  margin: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  background: #fff;
+  color: #222;
+}
+
+.top-bar {
+  background: #fcf6f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  border: 2px solid #222;
+  border-bottom: none;
+  font-size: 1.3rem;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+.top-bar .offer {
+  font-weight: 600;
+  color: #48413c;
+}
+.top-bar .call {
+  color: #17d817;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.nav-bar {
+  display: flex;
+  align-items:center;
+  justify-content: space-between;
+  padding: 22px 40px;
+  border-bottom: 2px solid #222;
+  background: #fff;
+  font-family: 'Poppins', Arial, sans-serif;
+  position: relative;
+}
+
+.logo {
+  width: 120px;
+  margin-top: 12px;
+}
+.logo-circle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #222;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+.logo-text {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.2rem;
+  color: #ff4033;
+animation: blink-bakery 1s infinite alternate;
+}
+
+@keyframes blink-bakery {
+  from {
+    color: #ff4033; /* original red */
+  }
+  to {
+    color: #FFE066; /* light yellow */
+    opacity: 0.6;
+  }
+}
+
+
+.nav-center-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.search-container {
+  display: flex;
+  flex:1;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 3px;
+}
+.search-container input {
+  padding: 10px 18px;
+  font-size: 1.2rem;
+  border: 3px solid #daccad;
+  border-radius: 27px 27px 27px 27px;
+  outline: none;
+  width: 305px;
+  margin-right: -44px;
+  background: #fff;
+}
+.search-container button {
+  background: none;
+  border: 3px solid #daccad;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+  color: #1c1817;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  left: -2px;
+}
+
+.main-menu {
+  display: flex;
+  gap: 35px;
+  font-size: 1.5rem;
+  width: 100%;
+  justify-content: center;
+}
+.main-menu a {
+  text-decoration: none;
+  color: #222;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.main-menu a.active {
+  color: #daccad;
+}
+
+.icon-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 12px;
+}
+.icon-bar .avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #222;
+}
+.icon-bar i {
+  font-size: 2.0rem;
+  color: #421212;
+  cursor: pointer;
+}
+.image-card {
+  width: 100%;
+  max-width: 1600px;
+  
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(95, 44, 29, 0.08);
+  background: #faf8f7;
+}
+
+.image-card img {
+  display: block;
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  background: #eee;
+}
+body {
+  margin: 0;
+  background: #f9f3f3;
+  font-family: 'Poppins', Arial, sans-serif;
+  color: #151515;
+}
+
+.support-section {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 30px 30px;
+}
+
+.support-img-row {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.support-img {
+  width: 100%;
+  max-width: 1800px;
+  height: 460px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.09);
+}
+
+.support-content {
+  text-align: left;
+  margin-top: 32px;
+}
+
+.support-content h1 {
+  font-size: 2em;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.support-content h2 {
+  font-size: 1.3em;
+  font-weight: 500;
+  margin-bottom: 17px;
+}
+
+.support-description {
+  margin-bottom: 35px;
+  font-size: 1.15em;
+  font-weight: 400;
+  color: #222;
+}
+
+.support-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 75px;
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 350px;
+  max-width: 910px;
+}
+
+.contact-icon {
+  margin-bottom: 7px;
+}
+
+.contact-icon img {
+  width: 37px;
+  height: 37px;
+}
+
+.contact-label {
+  font-size: 1.13em;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.contact-details {
+  font-size: 1.08em;
+  font-weight: 400;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .support-img {
+    height: 140px;
+  }
+  .support-contact-row {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .support-section {
+    padding: 10px;
+  }
+}
+/* Footer Main */
+.footer-main {
+  background: #fcf6f0;
+  padding: 55px 0 8px 0;
+  border-top: 2px solid #222;
+}
+.footer-content {
+  display: flex;
+  gap: 20px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  max-width: 1630px;
+  margin: 0 auto;
+  padding-left: 40px;
+}
+
+.footer-logo {
+  margin-right: 40px;
+}
+.logo-circle-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #222;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: #fff;
+}
+.footer-logo-text {
+  font-family: 'Pacifico', cursive;
+  font-size: 3.2rem;
+  color: #daccad;
+  animation: blink-bakery 1s infinite alternate;
+}
+
+@keyframes blink-bakery {
+  from {
+    color: #ff4033; /* original red */
+  }
+  to {
+    color: #FFE066; /* light yellow */
+    opacity: 0.6;
+  }
+}
+
+.footer-links {
+  display: flex;
+  gap: 82px;
+}
+.footer-links > div {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  font-size: 1.25rem;
+  color: #222;
+}
+
+.footer-contact {
+  gap: 13px;
+  font-size: 1.22rem;
+  color: #222;
+}
+.footer-contact .footer-social {
+  margin-top: 20px;
+  gap: 16px;
+  font-size: 2rem;
+}
+.footer-contact .footer-social a{
+  color: #222;
+  margin-right: 16px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-contact .footer-social a:hover{
+  color: #ff4033;
+}
+
+
+.footer-copy {
+  text-align: center;
+  color: #222;
+  font-size: 1.1rem;
+  padding: 14px 0 6px 0;
+}
+
+    </style>
+</head>
+<body>
+     <!-- Top Bar -->
+  <div class="top-bar">
+    <span>Free Deliver Above 999</span>
+    <span class="offer">Get 25%Off for first order</span>
+    <span class="call">Call-123-456-789</span>
+  </div>
+
+  <!-- Navigation Bar -->
+ 
+  <div class="nav-bar">
+  <div class="logo">
+    <span class="logo-circle">
+      <span class="logo-text">Bakery</span>
+    </span>
+  </div>
+
+  <div class="nav-center-container">
+    <div class="search-container">
+      <input type="text" placeholder="Search product">
+      <button><i class="fa fa-search"></i></button>
+    </div>
+    <nav class="main-menu">
+      <a href="index.html"  >Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="categories.html">Categories</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html"  class="active">Contact us</a>
+    </nav>
+  </div>
+
+  <div class="icon-bar">
+    <img class="avatar" src="pexels-cristian-rojas-8446838.png" alt="Profile">
+    <i class="fa fa-heart"></i>
+    <i class="fa fa-shopping-cart"></i>
+    <i class="fa fa-bell"></i>
+  </div>
+</div>
+ <section class="support-section">
+    <div class="support-img-row">
+      <img src="AG LOAN CUSTOMER CARE NUMBER@__7586031342__8797784804__@ 3.png" alt="Bakery support call center" class="support-img">
+    </div>
+    <div class="support-content">
+      <h1>We're here to help your BAKERY ITEMS</h1>
+      <h2>Have questions about our products, orders, or PACKAGE advice? Our team is happy to assist you.</h2>
+      <p class="support-description">
+        Our team is always ready to assist you. Whether you're looking for course recommendations, facing technical issues, or simply want to share your thoughts — we’d love to hear from you.
+      </p>
+      <div class="support-contact-row">
+        <div class="contact-card">
+          <span class="contact-icon" role="img" aria-label="address">
+            <img src="2fa0679e-6be3-4d73-b9a1-ae61c310b39c-removebg-preview 3.png" alt="Address" />
+          </span>
+          <span class="contact-label">Address:</span>
+          <div class="contact-details">123 Creative learn street, Roman City, TX 54321</div>
+        </div>
+        <div class="contact-card">
+          <span class="contact-icon" role="img" aria-label="phone">
+            <img src="ade339da-d7c8-4b84-b66d-e46d3360e38b-removebg-preview 2.png" alt="Phone" />
+          </span>
+          <span class="contact-label">Phone:</span>
+          <div class="contact-details">+1 234 567 890</div>
+        </div>
+        <div class="contact-card">
+          <span class="contact-icon" role="img" aria-label="follow">
+            <img src="instafbicon.png" alt="Follow Us" />
+          </span>
+          <span class="contact-label">Follow Us</span>
+          <div class="contact-details">[Instagram , Facebook]</div>
+        </div>
+      </div>
+    </div>
+  </section>
+   <!-- Footer Main -->
+<footer class="footer-main">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <div class="logo-circle-footer">
+        <span class="footer-logo-text">Bakery</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div>
+        <div>Customer service</div>
+        <div>My Account</div>
+        <div>Checkup</div>
+        <div>FAQ</div>
+        <div>Return</div>
+      </div>
+      <div>
+        <div>Company</div>
+        <div>About us</div>
+        <div>Blogs</div>
+        <div>Contact us</div>
+        <div>Career</div>
+      </div>
+      <div>
+        <div>Our information</div>
+        <div>Privacy</div>
+        <div>Terms & Condition</div>
+        <div>Customer Feed back</div>
+      </div>
+      <div class="footer-contact">
+        <div>Mobile: 123-456-789</div>
+        <div>Email_Bakery@gmail.com</div>
+        <div>Address : 12,,north city-001</div>
+        <div class="footer-social">
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copy">
+    &copy; 2025 Bakery. co. All rights reserved.
+    <br>Terms & Conditions | Privacy Policy
+  </div>
+</footer>
+    
+    
+</body>
+</html>

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to my Bakery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    
+    <style>
+        body {
+  margin: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  background: #fff;
+  color: #222;
+}
+
+.top-bar {
+  background: #fcf6f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  border: 2px solid #222;
+  border-bottom: none;
+  font-size: 1.3rem;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+.top-bar .offer {
+  font-weight: 600;
+  color: #48413c;
+}
+.top-bar .call {
+  color: #17d817;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.nav-bar {
+  display: flex;
+  align-items:center;
+  justify-content: space-between;
+  padding: 22px 40px;
+  border-bottom: 2px solid #222;
+  background: #fff;
+  font-family: 'Poppins', Arial, sans-serif;
+  position: relative;
+}
+
+.logo {
+  width: 120px;
+  margin-top: 12px;
+}
+.logo-circle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #222;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+.logo-text {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.2rem;
+  color: #ff4033;
+animation: blink-bakery 1s infinite alternate;
+}
+
+@keyframes blink-bakery {
+  from {
+    color: #ff4033; /* original red */
+  }
+  to {
+    color: #FFE066; /* light yellow */
+    opacity: 0.6;
+  }
+}
+
+
+.nav-center-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.search-container {
+  display: flex;
+  flex:1;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 3px;
+}
+.search-container input {
+  padding: 10px 18px;
+  font-size: 1.2rem;
+  border: 3px solid #daccad;
+  border-radius: 27px 27px 27px 27px;
+  outline: none;
+  width: 305px;
+  margin-right: -44px;
+  background: #fff;
+}
+.search-container button {
+  background: none;
+  border: 3px solid #daccad;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+  color: #1c1817;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  left: -2px;
+}
+
+.main-menu {
+  display: flex;
+  gap: 35px;
+  font-size: 1.5rem;
+  width: 100%;
+  justify-content: center;
+}
+.main-menu a {
+  text-decoration: none;
+  color: #222;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.main-menu a.active {
+  color: #daccad;
+}
+
+.icon-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 12px;
+}
+.icon-bar .avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #222;
+}
+.icon-bar i {
+  font-size: 2.0rem;
+  color: #421212;
+  cursor: pointer;
+}
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 60px 40px 0 40px;
+  background: #fff;
+}
+.banner-text {
+  flex: 1 1 56%;
+  padding-right: 40px;
+}
+.banner-text h1 {
+  font-size: 3.2rem;
+  font-weight: 700;
+  margin-bottom: 32px;
+  color: #222;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+.banner-text .highlight {
+  font-size: 2.1rem;
+  color: #daccad;
+  font-weight: 600;
+}
+.banner-text .highlight .text-soft {
+  color: #222;
+  font-weight: 400;
+}
+.banner-text p {
+  font-size: 1.4rem;
+  margin: 36px 0 36px 0;
+  color: #222;
+}
+.banner-text .discover {
+  font-size: 2.2rem;
+  margin-top: 32px;
+  margin-bottom: 0;
+  font-weight: 600;
+}
+.banner-text .discover .text-soft {
+  color: #daccad;
+  font-weight: 600;
+  font-size: 2.1rem;
+}
+
+.chef-img {
+  flex: 1 1 38%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+.chef-img img {
+  width: 370px;
+  object-fit: contain;
+  background: transparent;
+  padding-bottom: 38px;
+}
+
+/* CTA + Ratings Section */
+.cta-section {
+  display: flex;
+  align-items: flex-start;
+  padding: 0 40px;
+  gap: 70px;
+  background: #fff;
+}
+
+.cta-buttons-rating {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 40px;
+}
+.shop-now {
+  display: inline-block;
+  border: 4px dashed #daccad; /* initial color, but will animate */
+  color: #222;
+  font-size: 2.4rem;
+  font-weight: 600;
+  padding: 18px 54px;
+  background: #fff;
+  text-decoration: none;
+  box-shadow: 8px 8px 16px rgba(220,204,173, 0.08);
+  transition: box-shadow 0.3s;
+  animation: blink-border 1s infinite alternate;
+  
+}
+
+@keyframes blink-border {
+  from {
+    border-color: #ff4033; /* red */
+  }
+  to {
+    border-color: #FFE066; /* yellow */
+  }
+}
+
+.shop-now:hover {
+  box-shadow: 4px 4px 8px rgba(220,204,173, 0.18);
+}
+
+.enquiry {
+  font-size: 2rem;
+  color: #222;
+  text-decoration: none;
+  margin-left: 30px;
+  margin-top: 38px;
+}
+.rating-section {
+  display: flex;
+  align-items: center;
+  margin-top: 28px; /* Space below the buttons */
+  gap: 58px;
+}
+
+.avatar-single img {
+  width: 200px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  background: #fff;
+}
+
+.ratings .bold {
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+.ratings .sub {
+  font-size: 1.02rem;
+  color: #222;
+  letter-spacing: 0.5px;
+}
+
+.chef-img {
+  flex: 2;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+.chef-img img {
+  width: 460px;
+  height: 460px;
+  object-fit: contain;
+  background: transparent;
+  margin-top: 16px;
+  margin-right: 100px;
+}
+
+/* Categories Section */
+.categories-section {
+  margin: 60px 0 0 0;
+  padding: 0 40px;
+}
+.categories-section h2 {
+  text-align: center;
+  font-size: 2.3rem;
+  font-weight: 600;
+  margin-bottom: 34px;
+}
+.categories-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  font-size: 2.8rem;
+  margin-bottom: 60px;
+  font-weight: 700;
+}
+.categories-banner .season {
+  color: #222;
+}
+.categories-banner .bakery {
+  color: #ff4033;
+}
+.categories-banner .get {
+  color: #222;
+}
+.categories-banner .off {
+  color: #17d817;
+}
+.categories-banner .off-text {
+  color: #222;
+}
+
+.category-list {
+  display: flex;
+  justify-content: center;
+  gap: 70px;
+  margin-top: 20px;
+  padding: 60px 0 0 0;
+}
+.category-item {
+  width: 370px;
+  height: 370px;
+  background: #f8f4e6;
+  border-radius: 54px 54px 54px 54px;
+  box-shadow: 0 2px 25px rgba(210, 202, 173, 0.06);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.category-item img {
+  width: 100%;
+  height: 83%;
+  object-fit: cover;
+  filter: sepia(0.48) brightness(1.18);
+  border-top-left-radius: 54px;
+  border-top-right-radius: 54px;
+}
+.category-label {
+  width: 85%;
+  font-size: 2rem;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 500;
+  color: #fff;
+  background: #9b8b7c;
+  text-align: center;
+  border-radius: 7px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  padding: 8px 0;
+  box-shadow: 5px 7px 8px rgba(210,202,173,0.12);
+  letter-spacing: 1px;
+}
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  margin: 0;
+  background: #fff;
+  color: #222;
+}
+
+.about-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 48px 60px;
+  background: #fff;
+}
+
+.about-left {
+  flex: 1 1 60%;
+}
+.about-left h2 {
+  font-size: 2.7rem;
+  font-weight: bold;
+  margin-bottom: 26px;
+  letter-spacing: 1px;
+}
+.about-left h3 {
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-bottom: 44px;
+  margin-top: 0;
+  text-align: left;
+}
+.about-left p {
+  font-size: 1.32rem;
+  margin-bottom: 34px;
+  line-height: 1.5;
+}
+.bakery-highlight {
+  font-family: 'Pacifico', cursive;
+  color: #ff4033;
+  font-size: 1.35em;
+  font-weight: 500;
+}
+
+.about-right {
+  flex: 1 1 35%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+.about-right img {
+  width: 370px;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 0 0 260px 0;
+}
+
+/* FAQ Section */
+.faq-section {
+  padding: 18px 0 60px 0;
+  background: #fff;
+}
+.faq-title {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+}
+.faq-box {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.faq-item {
+  background: #fcf6f0;
+  border: 1px solid #dfdfdf;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  padding: 32px;
+  font-size: 1.32rem;
+  box-shadow: 1px 1px 9px rgba(220,204,173, 0.07);
+}
+.faq-q {
+  font-size: 1.35rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+.faq-arrow {
+  font-size: 1.4rem;
+  color: #222;
+  margin-left: 18px;
+}
+.faq-a {
+  margin-top: 18px;
+  font-size: 1.08rem;
+  font-weight: 400;
+  color: #333;
+}
+
+/* Footer Top Banner */
+.footer-features {
+  display: flex;
+  justify-content: center;
+  gap: 180px;
+  background: #fff;
+  padding: 30px 0;
+}
+.footer-features > div {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.footer-features img {
+  width: 102px;
+  height: 102px;
+  border-radius: 50%;
+  box-shadow: 3px 3px 18px rgba(112,112,112, 0.12);
+}
+.ff-title-pink {
+  color: #e53a9d;
+  font-size: 1.24rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  text-shadow: 2px 3px 5px #d7d7d7;
+}
+.ff-sub {
+  color: #969696;
+  font-size: 1rem;
+}
+
+/* Footer Main */
+.footer-main {
+  background: #fcf6f0;
+  padding: 55px 0 8px 0;
+  border-top: 2px solid #222;
+}
+.footer-content {
+  display: flex;
+  gap: 20px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  max-width: 1630px;
+  margin: 0 auto;
+  padding-left: 40px;
+}
+
+.footer-logo {
+  margin-right: 40px;
+}
+.logo-circle-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #222;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: #fff;
+}
+.footer-logo-text {
+  font-family: 'Pacifico', cursive;
+  font-size: 3.2rem;
+  color: #daccad;
+  animation: blink-bakery 1s infinite alternate;
+}
+
+@keyframes blink-bakery {
+  from {
+    color: #ff4033; /* original red */
+  }
+  to {
+    color: #FFE066; /* light yellow */
+    opacity: 0.6;
+  }
+}
+
+.footer-links {
+  display: flex;
+  gap: 82px;
+}
+.footer-links > div {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  font-size: 1.25rem;
+  color: #222;
+}
+
+.footer-contact {
+  gap: 13px;
+  font-size: 1.22rem;
+  color: #222;
+}
+.footer-contact .footer-social {
+  margin-top: 20px;
+  gap: 16px;
+  font-size: 2rem;
+}
+.footer-contact .footer-social a{
+  color: #222;
+  margin-right: 16px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-contact .footer-social a:hover{
+  color: #ff4033;
+}
+
+
+.footer-copy {
+  text-align: center;
+  color: #222;
+  font-size: 1.1rem;
+  padding: 14px 0 6px 0;
+}
+    </style>
+</head>
+<body>
+     <!-- Top Bar -->
+  <div class="top-bar">
+    <span>Free Deliver Above 999</span>
+    <span class="offer">Get 25%Off for first order</span>
+    <span class="call">Call-123-456-789</span>
+  </div>
+
+  <!-- Navigation Bar -->
+ 
+  <div class="nav-bar">
+  <div class="logo">
+    <span class="logo-circle">
+      <span class="logo-text">Bakery</span>
+    </span>
+  </div>
+
+  <div class="nav-center-container">
+    <div class="search-container">
+      <input type="text" placeholder="Search product">
+      <button><i class="fa fa-search"></i></button>
+    </div>
+    <nav class="main-menu">
+      <a href="index.html" class="active" >Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="categories.html">Categories</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact us</a>
+    </nav>
+  </div>
+
+  <div class="icon-bar">
+    <img class="avatar" src="pexels-cristian-rojas-8446838.png" alt="Profile">
+    <i class="fa fa-heart"></i>
+    <i class="fa fa-shopping-cart"></i>
+    <i class="fa fa-bell"></i>
+  </div>
+</div>
+
+  <!-- Banner Section -->
+  <section class="banner">
+    <div class="banner-text">
+      <h1>Baked Fresh Loved Always</h1>
+      <p class="highlight">Start your day <span class="text-soft">with the comforting aroma</span> of freshly baked delights</p>
+      <p>At our bakery, every loaf, pastry, and cake is crafted with premium ingredients and heartfelt passion.</p>
+      <div class="discover">
+        <span>Discover The joy of</span><br>
+        <span class="text-soft">Baked with love, served with a smile</span>
+      </div>
+    </div>
+    <div class="chef-img">
+      <img src="1aad7682-0a90-4b6a-9727-9d633770dbcb-removebg-preview 1.png" alt="Chef">
+    </div>
+  </section>
+
+ <div class="cta-section">
+  <div class="cta-buttons-rating">
+    <div class="cta-buttons">
+      <a class="shop-now" href="#">Shop Now</a>
+      <a class="enquiry" href="#">Enquiry</a>
+    </div>
+    <div class="rating-section">
+      <div class="avatar-single">
+        <img src="Group 30732.png" alt="Avatar">
+      </div>
+      <div class="ratings">
+        <span class="bold">4.9k Ratings+</span><br>
+        <span class="sub">Trusted by 50k customers</span>
+      </div>
+    </div>
+  </div>
+ 
+</div>
+
+  <!-- Categories Section -->
+  <div class="categories-section">
+    <h2>Find Your categories</h2>
+    <div class="categories-banner">
+      <span class="season">SEASON</span>
+      <span class="bakery">Bakery</span>
+      <span class="get">GET</span>
+      <span class="off">30%</span>
+      <span class="off-text">OFF</span>
+    </div>
+    <div class="category-list">
+      <div class="category-item">
+        <img src="Group 30859.png" alt="Cake">
+        <div class="category-label">Cakes</div>
+      </div>
+      <div class="category-item">
+        <img src="Frame 427318917.png" alt="Cookies">
+          <div class="category-label">Cookies & Biscuits</div>
+      </div>
+      <div class="category-item">
+        <img src="Group 30860.png" alt="Bread">
+        <div class="category-label">Breads</div>
+      </div>
+    </div>
+  </div>
+  <!-- About Us Section -->
+<section class="about-section">
+  <div class="about-left">
+    <h2>About us</h2>
+    <h3>Crafting Sweet Moments One Bake at a Time</h3>
+    <p>
+      At <span class="bakery-highlight">Bakery</span> we believe baking is more than just a recipe — it’s an emotion. From our cozy kitchen to your table, each treat is baked with love passion and a pinch of perfection.
+    </p>
+    <p>
+      We started our journey with a simple idea: to spread happiness through the aroma of freshly baked goodies. Every cake croissant and cookie we make reflects our commitment to quality ingredients, traditional methods, and innovative flavors that keep you coming back for more.
+    </p>
+  </div>
+  <div class="about-right">
+    <img src="5949fa08-dbf2-423c-b74a-08f5fa210ebc-removebg-preview 1.png" alt="Chef">
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section">
+  <h2 class="faq-title">Frequently Asked Questions</h2>
+  <div class="faq-box">
+    <div class="faq-item">
+      <div class="faq-q">
+        1. Do you bake fresh every day?
+        <span class="faq-arrow">&#x25BC;</span>
+      </div>
+      <div class="faq-a">
+        Yes! All our products are freshly baked every morning using high-quality ingredients. We believe in delivering warm, delicious treats straight from our oven to your hands.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        2. Do you offer custom cakes for special occasions?
+        <span class="faq-arrow">&#x25BC;</span>
+      </div>
+      <div class="faq-a">
+        Delivery times vary based on your location and the product availability. Most orders are delivered within 5–10 business days. Custom-made items may take longer.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        3. Can I pre-order for a specific date?
+        <span class="faq-arrow">&#x25BC;</span>
+      </div>
+      <div class="faq-a">
+        Yes, we accept pre-orders for specific dates. You can schedule your delivery or pickup in advance through our website or by calling our store.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer Top Banner -->
+<div class="footer-features">
+  <div>
+    <img src="pAY.png" alt="Free shipping">
+    <div><span class="ff-title-pink">Free shipping</span><br>
+      <span class="ff-sub">free shipping on all your order</span>
+    </div>
+  </div>
+  <div>
+    <img src="kkll.png" alt="Secure payment">
+    <div><span class="ff-title-pink">Secure payment</span><br>
+      <span class="ff-sub">We ensure your money is save</span>
+    </div>
+  </div>
+  <div>
+    <img src="pexels-cottonbro-cg-studio-70588080-8832724.png" alt="Customer support">
+    <div><span class="ff-title-pink">24/7 Customersupport</span><br>
+      <span class="ff-sub">instant access to success</span>
+    </div>
+  </div>
+</div>
+
+<!-- Footer Main -->
+<footer class="footer-main">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <div class="logo-circle-footer">
+        <span class="footer-logo-text">Bakery</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div>
+        <div>Customer service</div>
+        <div>My Account</div>
+        <div>Checkup</div>
+        <div>FAQ</div>
+        <div>Return</div>
+      </div>
+      <div>
+        <div>Company</div>
+        <div>About us</div>
+        <div>Blogs</div>
+        <div>Contact us</div>
+        <div>Career</div>
+      </div>
+      <div>
+        <div>Our information</div>
+        <div>Privacy</div>
+        <div>Terms & Condition</div>
+        <div>Customer Feed back</div>
+      </div>
+      <div class="footer-contact">
+        <div>Mobile: 123-456-789</div>
+        <div>Email_Bakery@gmail.com</div>
+        <div>Address : 12,,north city-001</div>
+        <div class="footer-social">
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copy">
+    &copy; 2025 Bakery. co. All rights reserved.
+    <br>Terms & Conditions | Privacy Policy
+  </div>
+</footer>
+    
+</body>
+</html>

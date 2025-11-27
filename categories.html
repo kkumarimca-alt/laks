@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Bakery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+          body {
+  margin: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  background: #fff;
+  color: #222;
+}
+
+.top-bar {
+  background: #fcf6f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  border: 2px solid #222;
+  border-bottom: none;
+  font-size: 1.3rem;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+.top-bar .offer {
+  font-weight: 600;
+  color: #48413c;
+}
+.top-bar .call {
+  color: #17d817;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.nav-bar {
+  display: flex;
+  align-items:center;
+  justify-content: space-between;
+  padding: 22px 40px;
+  border-bottom: 2px solid #222;
+  background: #fff;
+  font-family: 'Poppins', Arial, sans-serif;
+  position: relative;
+}
+
+.logo {
+  width: 120px;
+  margin-top: 12px;
+}
+.logo-circle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #222;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+.logo-text {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.2rem;
+  color: #ff4033;
+animation: blink-bakery 1s infinite alternate;
+}
+
+@keyframes blink-bakery {
+  from {
+    color: #ff4033; /* original red */
+  }
+  to {
+    color: #FFE066; /* light yellow */
+    opacity: 0.6;
+  }
+}
+
+
+.nav-center-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+.search-container {
+  display: flex;
+  flex:1;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 3px;
+}
+.search-container input {
+  padding: 10px 18px;
+  font-size: 1.2rem;
+  border: 3px solid #daccad;
+  border-radius: 27px 27px 27px 27px;
+  outline: none;
+  width: 305px;
+  margin-right: -44px;
+  background: #fff;
+}
+.search-container button {
+  background: none;
+  border: 3px solid #daccad;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+  color: #1c1817;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  left: -2px;
+}
+
+.main-menu {
+  display: flex;
+  gap: 35px;
+  font-size: 1.5rem;
+  width: 100%;
+  justify-content: center;
+}
+.main-menu a {
+  text-decoration: none;
+  color: #222;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.main-menu a.active {
+  color: #daccad;
+}
+
+.icon-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 12px;
+}
+.icon-bar .avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #222;
+}
+.icon-bar i {
+  font-size: 2.0rem;
+  color: #421212;
+  cursor: pointer;
+}
+.image-card {
+  width: 100%;
+  max-width: 1600px;
+  
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(95, 44, 29, 0.08);
+  background: #faf8f7;
+}
+
+.image-card img {
+  display: block;
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  background: #eee;
+}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #fff;
+}
+
+.categories-container {
+  display: flex;
+  min-height: 90vh;
+}
+
+.categories-sidebar {
+  width: 430px;
+  background: #fbf4ed;
+  border-right: 2px solid #eee;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.filter-header {
+  font-size: 2.3rem;
+  font-weight: 600;
+  margin: 0;
+  padding: 28px 0 23px 30px;
+  color: #222;
+  text-shadow: 1px 2px 2px #f2e9df;
+  letter-spacing: -.5px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.arrow {
+  font-size: 2.6rem;
+  margin-left: 8px;
+  color: #222;
+  font-weight: 400;
+}
+
+.side-image {
+  width: 100%;
+  object-fit: cover;
+  height: 100%;
+  margin-top: -12px;
+  background: #cec2a7;
+  border-bottom: 0.5px solid #dfd7c9;
+}
+
+.categories-main {
+  flex: 1;
+  padding: 0 38px 18px 38px;
+  background: #fff;
+}
+
+.categories-title {
+  text-align: center;
+  font-size: 2.2rem;
+  margin: 30px 0 18px 0;
+  letter-spacing: .5px;
+  font-weight: 500;
+  color: #222;
+}
+.shop-main {
+  flex: 1;
+  background: #fff;
+  padding: 35px 28px 28px 28px;
+}
+
+.shop-title {
+  text-align: center;
+  font-size: 2.1rem;
+  margin-bottom: 30px;
+  letter-spacing: .5px;
+  font-weight: 500;
+  color: #222;
+}
+
+.category-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 24px;
+  justify-content: center;
+}
+
+.category-card {
+  position: relative;
+  background: #faf8f7;
+  border: 1.5px solid #f0edea;
+  border-radius: 13px;
+  overflow: hidden;
+  text-align: center;
+  width: 320px;
+  min-width: 320px;
+  flex: 1;
+  box-shadow: 0 8px 24px rgba(95, 44, 29, 0.08);
+  transition: box-shadow 0.18s;
+}
+
+.category-card:hover {
+  box-shadow: 0 4px 40px rgba(200, 126, 57, 0.14);
+}
+
+.category-card img {
+  display: block;
+  width: 100%;
+
+  object-fit: cover;
+  border-bottom: 2px solid #eee;
+  background: #f7f7f7;
+}
+
+.category-label {
+  font-size: 1.21rem;
+  color: #282828;
+  font-weight: 500;
+  margin: 18px 0 17px;
+}
+
+.fav-icon {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  font-size: 2.1rem;
+  color: #988667;
+  background: #eee5d3;
+  border-radius: 6px;
+  padding: 4px 7px;
+  z-index: 2;
+  transition: background .23s, color .15s;
+  cursor: pointer;
+}
+
+.category-card:hover .fav-icon {
+  color: #c68e39;
+  background: #fde6b2;
+}
+
+/* Responsive Design */
+@media (max-width: 1100px) {
+  .category-row {
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .category-card {
+    min-width: 250px;
+    width: 250px;
+  }
+}
+.pre-main {
+  flex: 1;
+  background: #fff;
+  padding: 40px 38px 28px 38px;
+}
+
+.pre-row {
+  display: flex;
+  gap: 38px;
+  justify-content: center;
+}
+
+.pre-card {
+  position: relative;
+  background: #faf8f7;
+  border: 1.5px solid #f0edea;
+  border-radius: 14px;
+  overflow: hidden;
+  width: 352px;
+  min-width: 352px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(95, 44, 29, 0.08);
+  transition: box-shadow 0.18s;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pre-card:hover {
+  box-shadow: 0 6px 36px rgba(200, 126, 57, 0.11);
+}
+
+.pre-card img {
+  display: block;
+  width: 100%;
+  
+  object-fit: cover;
+  border-bottom: 2px solid #eee;
+  background: #f7f7f7;
+}
+
+.pre-label {
+  font-size: 1.18rem;
+  color: #282828;
+  font-weight: 500;
+  margin: 14px 0 8px;
+}
+
+.pre-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  margin-bottom: 10px;
+}
+
+.pre-price {
+  font-size: 1.19rem;
+  font-weight: 500;
+  color: #343434;
+}
+
+.pre-add {
+  font-size: 1.09rem;
+  color: #222;
+}
+
+.add-icon {
+  font-size: 1.2rem;
+  color: #c6005a;
+  margin-left: 3px;
+}
+
+.pre-buy-btn {
+  width: 100%;
+  font-size: 1.23rem;
+  background: #ff1992;
+  color: #fff;
+  border: none;
+  border-radius: 0 0 14px 14px;
+  padding: 10px 0;
+  margin-top: auto;
+  cursor: pointer;
+  font-weight: 500;
+  letter-spacing: 1px;
+  transition: background .16s;
+}
+
+.pre-buy-btn:hover {
+  background: #ca1888;
+}
+
+.pre-fav-icon {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 2.2rem;
+  color: #988667;
+  background: #eee5d3;
+  border-radius: 7px;
+  padding: 4px 7px;
+  z-index: 2;
+  cursor: pointer;
+  transition: background .16s, color .16s;
+}
+
+.pre-card:hover .pre-fav-icon {
+  color: #c68e39;
+  background: #fde6b2;
+}
+
+/* Responsive styles */
+@media (max-width: 1100px) {
+  .pre-row {
+    gap: 18px;
+  }
+  .pre-card {
+    min-width: 220px;
+    width: 220px;
+  }
+  .pre-card img {
+    height: 120px;
+  }
+}
+
+@media (max-width: 850px) {
+  .pre-container {
+    flex-direction: column;
+  }
+  .pre-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 2px solid #eee;
+    padding: 12px 4px 12px 4px;
+  }
+  .pre-main {
+    padding: 20px 6px 10px 6px;
+  }
+  .pre-row {
+    gap: 10px;
+  }
+  .pre-card {
+    min-width: 155px;
+    width: 155px;
+  }
+  .pre-card img {
+    height: 85px;
+  }
+}
+/* Footer Main */
+.footer-main {
+  background: #fcf6f0;
+  padding: 55px 0 8px 0;
+  border-top: 2px solid #222;
+}
+.footer-content {
+  display: flex;
+  gap: 20px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  max-width: 1630px;
+  margin: 0 auto;
+  padding-left: 40px;
+}
+
+.footer-logo {
+  margin-right: 40px;
+}
+.logo-circle-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #222;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: #fff;
+}
+.footer-logo-text {
+  font-family: 'Pacifico', cursive;
+  font-size: 3.2rem;
+  color: #daccad;
+  animation: blink-bakery 1s infinite alternate;
+}
+
+@keyframes blink-bakery {
+  from {
+    color: #ff4033; /* original red */
+  }
+  to {
+    color: #FFE066; /* light yellow */
+    opacity: 0.6;
+  }
+}
+
+.footer-links {
+  display: flex;
+  gap: 82px;
+}
+.footer-links > div {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  font-size: 1.25rem;
+  color: #222;
+}
+
+.footer-contact {
+  gap: 13px;
+  font-size: 1.22rem;
+  color: #222;
+}
+.footer-contact .footer-social {
+  margin-top: 20px;
+  gap: 16px;
+  font-size: 2rem;
+}
+.footer-contact .footer-social a{
+  color: #222;
+  margin-right: 16px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-contact .footer-social a:hover{
+  color: #ff4033;
+}
+
+
+.footer-copy {
+  text-align: center;
+  color: #222;
+  font-size: 1.1rem;
+  padding: 14px 0 6px 0;
+}
+
+    </style>
+</head>
+<body>
+     <!-- Top Bar -->
+  <div class="top-bar">
+    <span>Free Deliver Above 999</span>
+    <span class="offer">Get 25%Off for first order</span>
+    <span class="call">Call-123-456-789</span>
+  </div>
+
+  <!-- Navigation Bar -->
+ 
+  <div class="nav-bar">
+  <div class="logo">
+    <span class="logo-circle">
+      <span class="logo-text">Bakery</span>
+    </span>
+  </div>
+
+  <div class="nav-center-container">
+    <div class="search-container">
+      <input type="text" placeholder="Search product">
+      <button><i class="fa fa-search"></i></button>
+    </div>
+    <nav class="main-menu">
+      <a href="index.html"  >Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="categories.html" class="active">Categories</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact us</a>
+    </nav>
+  </div>
+
+  <div class="icon-bar">
+    <img class="avatar" src="pexels-cristian-rojas-8446838.png" alt="Profile">
+    <i class="fa fa-heart"></i>
+    <i class="fa fa-shopping-cart"></i>
+    <i class="fa fa-bell"></i>
+  </div>
+</div>
+<div class="image-card">
+        <img src="Homemade pastries and cakes in pastry shop _ Premium AI-generated image 2.png" alt="Cake Showcase">
+    </div>
+    <div class="categories-container">
+        <aside class="categories-sidebar">
+            <div class="filter-header">
+                Filter Options <span class="arrow">&#8964;</span>
+            </div>
+            <img class="side-image" src="Frame 427318967.png" alt="Sidebar Image">
+        </aside>
+       <main class="shop-main">
+            <h1 class="shop-title">Categories</h1>
+            <div class="category-row">
+                <div class="category-card">
+                    <div class="fav-icon">&#9825;</div>
+                    <img src="decorated doughnuts,food,gourmet desserts,donut… 1.png" alt="Pastries">
+                  
+                    <div class="pre-label">Pastries</div>
+                    <div class="pre-price-row">
+                        <span class="pre-price">$349</span>
+                        <span class="pre-add">
+                            Add <span class="add-icon">&#128722;</span>
+                        </span>
+                    </div>
+                    <button class="pre-buy-btn">Buy now</button>
+                </div>
+                <div class="category-card">
+                    <div class="fav-icon">&#9825;</div>
+                    <img src="aef2fbe6-dabf-4bfb-99e7-940853ecd7f6 1.png" alt="Bread and biscuits">
+                    
+                    <div class="pre-label">Bread and biscuits</div>
+                    <div class="pre-price-row">
+                        <span class="pre-price">$747</span>
+                        <span class="pre-add">
+                            Add <span class="add-icon">&#128722;</span>
+                        </span>
+                    </div>
+                    <button class="pre-buy-btn">Buy now</button>
+                </div>
+                <div class="category-card">
+                    <div class="fav-icon">&#9825;</div>
+                    <img src="ice cream,cake,yummy,ice cream… 1.png" alt="Birthday Cakes Butter">
+                    
+                    <div class="pre-label">Birthday Cakes Butter</div>
+                    <div class="pre-price-row">
+                        <span class="pre-price">$658</span>
+                        <span class="pre-add">
+                            Add <span class="add-icon">&#128722;</span>
+                        </span>
+                    </div>
+                    <button class="pre-buy-btn">Buy now</button>
+                </div>
+            </div>
+            <div class="category-row">
+                <div class="category-card">
+                    <div class="fav-icon">&#9825;</div>
+                    <img src="04ec1000-7ead-4a2d-a7f2-07eeefb6f0a8 1.png" alt="Muffins & Cupcakes">
+                    
+                    <div class="pre-label">Muffins & Cupcakes</div>
+                    <div class="pre-price-row">
+                        <span class="pre-price">$566</span>
+                        <span class="pre-add">
+                            Add <span class="add-icon">&#128722;</span>
+                        </span>
+                    </div>
+                    <button class="pre-buy-btn">Buy now</button>
+                </div>
+                <div class="category-card">
+                    <div class="fav-icon">&#9825;</div>
+                    <img src="Bite missing from a mini chocolate tart_ 1.png" alt="Pies & Tarts">
+                    
+                    <div class="pre-label">Pies & Tarts</div>
+                    <div class="pre-price-row">
+                        <span class="pre-price">$445</span>
+                        <span class="pre-add">
+                            Add <span class="add-icon">&#128722;</span>
+                        </span>
+                    </div>
+                    <button class="pre-buy-btn">Buy now</button>
+                </div>
+                <div class="category-card">
+                    <div class="fav-icon">&#9825;</div>
+                    <img src="CHEESY SPINACH AND BACON FILLED PASTRIES… 1.png" alt="Savory Bakes">
+                    
+                    <div class="pre-label">Savory Bakes</div>
+                    <div class="pre-price-row">
+                        <span class="pre-price">$398</span>
+                        <span class="pre-add">
+                            Add <span class="add-icon">&#128722;</span>
+                        </span>
+                    </div>
+                    <button class="pre-buy-btn">Buy now</button>
+                </div>
+            </div>
+            <div class="pre-row">
+                <div class="pre-card">
+                    <div class="pre-fav-icon">&#9825;</div>
+                    <img src="5a992a0e-6755-41f9-ba80-6cff07eada94 1.png" alt="Gift Boxes & Hampers">
+                    <div class="pre-label">Gift Boxes & Hampers</div>
+                    <div class="pre-price-row">
+                        <span class="pre-price">$776</span>
+                        <span class="pre-add">
+                            Add <span class="add-icon">&#128722;</span>
+                        </span>
+                    </div>
+                    <button class="pre-buy-btn">Buy now</button>
+                </div>
+                <div class="pre-card">
+                    <div class="pre-fav-icon">&#9825;</div>
+                    <img src="Stock-Foto „Celebrating a special occasion with a… 1.png" alt="Birthday Cakes gold">
+                    <div class="pre-label">Birthday Cakes gold</div>
+                    <div class="pre-price-row">
+                        <span class="pre-price">$849</span>
+                        <span class="pre-add">
+                            Add <span class="add-icon">&#128722;</span>
+                        </span>
+                    </div>
+                    <button class="pre-buy-btn">Buy now</button>
+                </div>
+                <div class="pre-card">
+                    <div class="pre-fav-icon">&#9825;</div>
+                    <img src="43e4d4a8-c99f-4234-ade2-cb90e5f45566 1.png" alt="Vegan & Gluten-Free">
+                    <div class="pre-label">Vegan & Gluten-Free</div>
+                    <div class="pre-price-row">
+                        <span class="pre-price">$899</span>
+                        <span class="pre-add">
+                            Add <span class="add-icon">&#128722;</span>
+                        </span>
+                    </div>
+                    <button class="pre-buy-btn">Buy now</button>
+                </div>
+            </div>
+  </main>
+  </div>
+             <!-- Footer Main -->
+<footer class="footer-main">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <div class="logo-circle-footer">
+        <span class="footer-logo-text">Bakery</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div>
+        <div>Customer service</div>
+        <div>My Account</div>
+        <div>Checkup</div>
+        <div>FAQ</div>
+        <div>Return</div>
+      </div>
+      <div>
+        <div>Company</div>
+        <div>About us</div>
+        <div>Blogs</div>
+        <div>Contact us</div>
+        <div>Career</div>
+      </div>
+      <div>
+        <div>Our information</div>
+        <div>Privacy</div>
+        <div>Terms & Condition</div>
+        <div>Customer Feed back</div>
+      </div>
+      <div class="footer-contact">
+        <div>Mobile: 123-456-789</div>
+        <div>Email_Bakery@gmail.com</div>
+        <div>Address : 12,,north city-001</div>
+        <div class="footer-social">
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copy">
+    &copy; 2025 Bakery. co. All rights reserved.
+    <br>Terms & Conditions | Privacy Policy
+  </div>
+</footer>
+    
+
+    
+</body>
+</html>
